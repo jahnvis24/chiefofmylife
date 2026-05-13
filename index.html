@@ -2,220 +2,574 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chief of My Life — Morning Ritual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chief of My Life">
+<title>Chief of My Life</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#FAFAF8;color:#1A1A18;min-height:100vh;display:flex;justify-content:center}
-.ritual{max-width:390px;width:100%;min-height:100vh;display:flex;flex-direction:column}
-.step{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1.5rem;text-align:center}
-.step.active{display:flex}
-.step-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#999;font-weight:500;margin-bottom:2rem}
-.breath-ring-wrap{position:relative;width:180px;height:180px;margin:0 auto 2rem}
-.breath-ring{width:180px;height:180px;border-radius:50%;border:1.5px solid #E0DDD8;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out,opacity 4s ease-in-out}
-.breath-ring.expand{transform:scale(1.25);opacity:0.6}
-.breath-ring.contract{transform:scale(0.85);opacity:1}
-.breath-inner{width:100px;height:100px;border-radius:50%;background:#F4F2EE;border:0.5px solid #E0DDD8;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out}
-.breath-ring.expand .breath-inner{transform:scale(1.15)}
-.breath-ring.contract .breath-inner{transform:scale(0.9)}
-.breath-word{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:#888;transition:opacity 0.5s}
-.breath-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;color:#1A1A18;margin-bottom:8px}
-.breath-sub{font-size:13px;color:#888;line-height:1.6;max-width:260px;margin:0 auto 2rem}
-.breath-count{font-size:13px;color:#AAA;margin-top:1rem}
-.dump-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:#1A1A18;margin-bottom:8px;line-height:1.3}
-.dump-sub{font-size:13px;color:#888;line-height:1.6;margin-bottom:1.5rem;max-width:280px}
-.timer-display{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:#1A1A18;margin-bottom:1.25rem}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:#FAFAF8;color:#1A1A18;min-height:100vh;display:flex;justify-content:center;overflow-x:hidden}
+.app-wrap{max-width:390px;width:100%;min-height:100vh;position:relative}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;min-height:100vh}
+.screen.active{display:flex}
+
+/* ── RITUAL ── */
+.ritual-step{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2.5rem 1.5rem;text-align:center}
+.ritual-step.active{display:flex}
+.step-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#AAA;font-weight:500;margin-bottom:2rem}
+.progress-dots{display:flex;gap:6px;justify-content:center;margin-bottom:2rem}
+.pdot{width:6px;height:6px;border-radius:50%;background:#DDD;transition:background 0.2s}
+.pdot.active{background:#1A1A18}
+.big-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:#1A1A18;margin-bottom:10px;line-height:1.25}
+.sub-text{font-size:13px;color:#888;line-height:1.65;max-width:270px;margin:0 auto 2rem}
+.section-q{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:#1A1A18;margin-bottom:6px;line-height:1.3}
+.section-hint{font-size:12px;color:#888;margin-bottom:1.25rem;line-height:1.6;max-width:290px}
+.counter-txt{font-size:12px;color:#AAA;margin-bottom:1rem}
+
+/* breath */
+.breath-ring-wrap{width:200px;height:200px;margin:0 auto 1.5rem;position:relative}
+.breath-ring{width:200px;height:200px;border-radius:50%;border:2px solid #9CAF88;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out,box-shadow 4s ease-in-out;box-shadow:0 0 18px 4px rgba(156,175,136,0.25),inset 0 0 18px 2px rgba(156,175,136,0.1)}
+.breath-ring.expand{transform:scale(1.22);box-shadow:0 0 40px 14px rgba(156,175,136,0.45),inset 0 0 30px 6px rgba(156,175,136,0.2)}
+.breath-ring.contract{transform:scale(0.85);box-shadow:0 0 10px 2px rgba(156,175,136,0.15),inset 0 0 8px 1px rgba(156,175,136,0.08)}
+.breath-inner{width:110px;height:110px;border-radius:50%;background:transparent;border:1px solid #E0DDD8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform 4s ease-in-out}
+.breath-ring.expand .breath-inner{transform:scale(1.08)}
+.breath-ring.contract .breath-inner{transform:scale(0.93)}
+.breath-word{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:#888}
+.breath-seconds{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:#1A1A18;line-height:1}
+.breath-count{font-size:13px;color:#BBB;margin-top:1rem}
+
+/* timer */
+.timer-display{font-family:'Playfair Display',serif;font-size:38px;font-weight:400;color:#1A1A18;margin-bottom:1.25rem}
+
+/* inputs */
 .dump-input{width:100%;min-height:150px;border:0.5px solid #E0DDD8;border-radius:12px;padding:1rem;font-size:14px;font-family:'Inter',sans-serif;color:#1A1A18;background:#fff;resize:none;outline:none;line-height:1.7;text-align:left}
 .dump-input:focus{border-color:#AAA}
-.dump-input::placeholder{color:#BBB}
-.tag-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:320px;overflow-y:auto}
+.dump-input::placeholder{color:#CCC}
+
+/* lists */
+.scroll-list{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:52vh;overflow-y:auto}
 .tag-item{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff;cursor:pointer;transition:all 0.15s;text-align:left}
-.tag-item.selected-week{border-color:#185FA5;background:#E6F1FB}
-.tag-item.selected-later{border-color:#E0DDD8;background:#F4F2EE;opacity:0.65}
+.tag-item.sel-week{border-color:#185FA5;background:#E6F1FB}
+.tag-item.sel-later{border-color:#E0DDD8;background:#F4F2EE;opacity:0.6}
 .tag-item-text{font-size:14px;flex:1;color:#1A1A18}
 .tag-badge{font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;flex-shrink:0}
 .badge-week{background:#E6F1FB;color:#185FA5}
 .badge-later{background:#F4F2EE;color:#999}
-.day-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:340px;overflow-y:auto}
 .day-row{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff}
 .day-row-text{font-size:13px;flex:1;color:#1A1A18}
 .day-select{font-size:12px;padding:5px 10px;border-radius:8px;border:0.5px solid #E0DDD8;background:#FAFAF8;color:#555;font-family:'Inter',sans-serif;cursor:pointer;outline:none}
-.top-pick-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:340px;overflow-y:auto}
 .pick-item{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff;cursor:pointer;transition:all 0.15s;text-align:left}
 .pick-item.sel-important{border-color:#3B6D11;background:#EAF3DE}
 .pick-item.sel-urgent{border-color:#A32D2D;background:#FCEBEB}
-.pick-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #DDD;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#AAA}
+.pick-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #DDD;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#CCC}
 .pick-num.num-important{background:#EAF3DE;border-color:#3B6D11;color:#3B6D11}
 .pick-num.num-urgent{background:#FCEBEB;border-color:#A32D2D;color:#A32D2D}
 .pick-text{font-size:14px;flex:1;color:#1A1A18}
-.result-list{display:flex;flex-direction:column;gap:8px;width:100%;max-height:380px;overflow-y:auto;margin-bottom:1.5rem}
+
+/* result */
 .result-item{display:flex;align-items:center;gap:12px;padding:0.875rem 1rem;border-radius:12px;border:0.5px solid #E0DDD8;background:#fff;text-align:left}
 .result-item.imp-urg{border-color:#A32D2D;background:#FCEBEB}
 .result-item.important{border-color:#3B6D11;background:#EAF3DE}
 .result-item.urgent{border-color:#185FA5;background:#E6F1FB}
-.result-check{width:20px;height:20px;border-radius:50%;border:1.5px solid #DDD;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;background:transparent}
-.result-check.done{background:#1A1A18;border-color:#1A1A18}
-.result-text{font-size:14px;flex:1;color:#1A1A18}
-.result-text.done{text-decoration:line-through;color:#AAA}
-.result-meta{font-size:11px;color:#AAA;flex-shrink:0;font-weight:500}
+.rcheck{width:20px;height:20px;border-radius:50%;border:1.5px solid #DDD;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;transition:all 0.15s}
+.rcheck.done{background:#1A1A18;border-color:#1A1A18}
+.rtext{font-size:14px;flex:1;color:#1A1A18}
+.rtext.done{text-decoration:line-through;color:#BBB}
+.rmeta{font-size:11px;color:#AAA;flex-shrink:0;font-weight:500}
 .pin-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1rem}
 .pin-chip{font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px}
 .pin-chip.imp-urg{background:#FCEBEB;color:#A32D2D}
 .pin-chip.important{background:#EAF3DE;color:#3B6D11}
 .pin-chip.urgent{background:#E6F1FB;color:#185FA5}
-.btn-primary{width:100%;padding:14px;border-radius:12px;border:none;background:#1A1A18;color:#fff;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:opacity 0.15s}
+
+/* thoughts */
+.mood-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:1.25rem;width:100%}
+.mood-chip{padding:8px 16px;border-radius:20px;font-size:13px;border:0.5px solid #E0DDD8;background:#fff;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;color:#555}
+.mood-chip.selected{background:#1A1A18;color:#fff;border-color:#1A1A18}
+.thoughts-input{width:100%;min-height:100px;border:0.5px solid #E0DDD8;border-radius:12px;padding:1rem;font-size:14px;font-family:'Inter',sans-serif;color:#1A1A18;background:#fff;resize:none;outline:none;line-height:1.7}
+.thoughts-input:focus{border-color:#AAA}
+.thoughts-input::placeholder{color:#CCC}
+.affirmation-card{background:#1A1A18;border-radius:16px;padding:1.75rem 1.5rem;text-align:center;margin-bottom:1.5rem;width:100%}
+.affirmation-text{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;font-weight:400;color:#fff;line-height:1.6}
+.affirmation-sub{font-size:11px;color:#888;margin-top:1rem;letter-spacing:0.08em;text-transform:uppercase}
+.loading-aff{font-size:13px;color:#AAA;text-align:center;padding:1rem;font-style:italic}
+/* thoughts tab in main app */
+.thoughts-log{display:flex;flex-direction:column;gap:10px}
+.thought-entry{background:#fff;border:0.5px solid #E8E5E0;border-radius:14px;padding:1rem 1.125rem}
+.thought-date{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#AAA;font-weight:500;margin-bottom:6px}
+.thought-moods{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.thought-mood-chip{font-size:11px;padding:3px 10px;border-radius:20px;background:#F4F2EE;color:#888}
+.thought-text{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px}
+.thought-affirmation{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:#1A1A18;padding-top:10px;border-top:0.5px solid #E8E5E0;line-height:1.5}
+.thoughts-empty{text-align:center;padding:2.5rem 1rem;color:#AAA;font-size:13px;font-style:italic}
+
+/* buttons */
+.btn-primary{width:100%;padding:14px;border-radius:12px;border:none;background:#1A1A18;color:#fff;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:opacity 0.15s;margin-top:1rem}
 .btn-primary:hover{opacity:0.85}
-.btn-primary:disabled{opacity:0.35;cursor:not-allowed}
+.btn-primary:disabled{opacity:0.3;cursor:not-allowed}
 .btn-ghost{width:100%;padding:12px;border-radius:12px;border:0.5px solid #E0DDD8;background:transparent;color:#888;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
-.progress-dots{display:flex;gap:6px;justify-content:center;margin-bottom:2rem}
-.dot{width:6px;height:6px;border-radius:50%;background:#DDD;transition:background 0.2s}
-.dot.active{background:#1A1A18}
-.section-q{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:#1A1A18;margin-bottom:6px;line-height:1.3}
-.section-hint{font-size:12px;color:#888;margin-bottom:1.25rem;line-height:1.6;max-width:290px}
-.counter{font-size:12px;color:#AAA;margin-bottom:1rem}
+
+/* ── MAIN APP ── */
+.main-header{padding:1.75rem 1.5rem 1.25rem;border-bottom:0.5px solid #E8E5E0}
+.main-eyebrow{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#AAA;font-weight:500;margin-bottom:5px}
+.main-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;line-height:1.2;color:#1A1A18}
+.main-title em{font-style:italic;color:#888}
+.main-date{font-size:12px;color:#AAA;margin-top:5px}
+
+.briefing-wrap{padding:1.25rem 0}
+.briefing-card{background:#F4F2EE;border-radius:14px;border:0.5px solid #E8E5E0;padding:1.125rem 1.25rem}
+.briefing-lbl{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#AAA;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.briefing-body{font-size:14px;line-height:1.75;color:#666}
+.briefing-body strong{color:#1A1A18;font-weight:500}
+.brief-footer{display:flex;justify-content:flex-end;margin-top:8px}
+.refresh-btn{font-size:11px;color:#AAA;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:4px;padding:0}
+
+.tabs{display:flex;padding:0 1.5rem;border-bottom:0.5px solid #E8E5E0}
+.tab{flex:1;padding:10px 0;font-size:12px;font-weight:500;color:#AAA;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.04em;border-bottom:2px solid transparent;margin-bottom:-0.5px;transition:all 0.15s}
+.tab.active{color:#1A1A18;border-bottom-color:#1A1A18}
+
+.tab-panel{display:none;padding:1.25rem 1.5rem}
+.tab-panel.active{display:block}
+
+/* calendar */
+.event-list{display:flex;flex-direction:column;gap:1px;border:0.5px solid #E8E5E0;border-radius:14px;overflow:hidden}
+.event-row{display:flex;align-items:center;gap:14px;padding:1rem 1.125rem;background:#fff;border-bottom:0.5px solid #E8E5E0}
+.event-row:last-child{border-bottom:none}
+.event-time{font-size:12px;color:#AAA;min-width:40px;font-variant-numeric:tabular-nums}
+.event-bar{width:3px;height:32px;border-radius:2px;flex-shrink:0}
+.bar-blue{background:#378ADD}.bar-green{background:#639922}.bar-amber{background:#BA7517}.bar-coral{background:#D85A30}
+.event-name{font-size:14px;font-weight:500;color:#1A1A18;margin-bottom:1px}
+.event-sub{font-size:12px;color:#AAA}
+
+/* money */
+.money-stack{display:flex;flex-direction:column;gap:8px}
+.money-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.125rem;background:#fff;border:0.5px solid #E8E5E0;border-radius:14px}
+.money-name{font-size:14px;font-weight:500;color:#1A1A18;margin-bottom:2px}
+.money-meta{font-size:12px;color:#AAA}
+.money-amt{font-family:'Playfair Display',serif;font-size:18px;font-weight:400}
+.amt-out{color:#A32D2D}.amt-in{color:#3B6D11}
+.section-divider{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#AAA;font-weight:500;margin:1rem 0 8px;padding-left:2px}
+.connect-nudge{display:flex;justify-content:space-between;align-items:center;padding:0.875rem 1rem;background:#F4F2EE;border:0.5px solid #E8E5E0;border-radius:14px}
+.nudge-text{font-size:13px;color:#888}
+.nudge-sub{font-size:11px;color:#AAA;margin-top:2px}
+
+/* swipeable briefing */
+.briefing-swipe-wrap{position:relative;overflow:hidden;touch-action:pan-y}
+.briefing-track{display:flex;transition:transform 0.35s ease}
+.briefing-slide{min-width:100%;padding:0 1.5rem}
+.briefing-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;margin-bottom:0.5rem}
+.bdot{width:5px;height:5px;border-radius:50%;background:#DDD;transition:background 0.2s}
+.bdot.active{background:#1A1A18}
+.briefing-slide-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#AAA;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+
+/* week/month at a glance */
+.week-grid{display:flex;flex-direction:column;gap:6px}
+.week-day-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid #F0EDE8}
+.week-day-row:last-child{border-bottom:none}
+.wday-label{font-size:11px;font-weight:500;color:#AAA;min-width:28px;padding-top:2px;letter-spacing:0.04em}
+.wday-label.today{color:#1A1A18;font-weight:600}
+.wday-events{display:flex;flex-direction:column;gap:4px;flex:1}
+.wday-event{font-size:12px;color:#555;display:flex;align-items:center;gap:6px}
+.wday-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.wday-empty{font-size:12px;color:#CCC;font-style:italic}
+.month-grid-wrap{display:flex;flex-direction:column;gap:2px}
+.month-header-row{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px}
+.month-header-cell{font-size:10px;font-weight:500;color:#AAA;text-align:center;letter-spacing:0.04em;padding:4px 0}
+.month-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.month-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;position:relative;cursor:pointer}
+.month-cell.today{background:#1A1A18;color:#fff;font-weight:600}
+.month-cell.has-event::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#C4B5F4}
+.month-cell.today.has-event::after{background:#fff}
+.month-cell.other-month{color:#DDD}
+.task-stack{display:flex;flex-direction:column;gap:8px}
+.task-row-main{display:flex;align-items:center;gap:12px;padding:0.875rem 1rem;border-radius:12px;border:0.5px solid #E8E5E0;background:#fff}
+.task-row-main.imp-urg{border-color:#A32D2D;background:#FCEBEB}
+.task-row-main.important{border-color:#3B6D11;background:#EAF3DE}
+.task-row-main.urgent{border-color:#185FA5;background:#E6F1FB}
+.task-row-main.done-row{opacity:0.4}
+.tcheck-main{width:20px;height:20px;border-radius:50%;border:1.5px solid #DDD;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;transition:all 0.15s}
+.tcheck-main.checked{background:#1A1A18;border-color:#1A1A18}
+.ttext-main{font-size:14px;flex:1;color:#1A1A18}
+.ttext-main.done{text-decoration:line-through;color:#BBB}
+.ttag-main{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;flex-shrink:0}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-input{flex:1;padding:10px 14px;border-radius:12px;border:0.5px solid #E8E5E0;background:#fff;font-size:13px;font-family:'Inter',sans-serif;color:#1A1A18;outline:none}
+.add-input:focus{border-color:#AAA}
+.add-input::placeholder{color:#CCC}
+.add-btn{width:40px;height:40px;border-radius:10px;border:none;background:#1A1A18;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.empty-tasks{text-align:center;padding:2rem 1rem;color:#AAA;font-size:13px;font-style:italic}
+.ritual-tag{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;background:#F4F2EE;color:#AAA;border:0.5px solid #E0DDD8}
 </style>
 </head>
 <body>
-<div class="ritual">
+<div class="app-wrap">
 
-<div class="step active" id="step-welcome">
-  <div class="progress-dots">
-    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-  </div>
-  <p class="step-label">Good morning</p>
-  <h1 class="breath-title" style="margin-bottom:12px">Ready to own your day?</h1>
-  <p class="breath-sub">A 5-minute morning ritual to clear your head and set your priorities.</p>
-  <button class="btn-primary" onclick="goTo('step-breath')">Begin →</button>
-</div>
+<!-- ═══════════════ RITUAL SCREEN ═══════════════ -->
+<div class="screen active" id="screen-ritual">
 
-<div class="step" id="step-breath">
-  <div class="progress-dots">
-    <div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="ritual-step active" id="rs-welcome">
+    <div class="progress-dots"><div class="pdot active"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div></div>
+    <p class="step-label">Good morning</p>
+    <h1 class="big-title">Ready to own<br>your day?</h1>
+    <p class="sub-text">A 5-minute morning ritual to clear your head and set your priorities.</p>
+    <button class="btn-primary" style="margin-top:0" onclick="goRitual('rs-breath')">Begin →</button>
+    <button class="btn-ghost" onclick="skipRitual()">Skip for today</button>
   </div>
-  <p class="step-label">Take a breath</p>
-  <div class="breath-ring-wrap">
-    <div class="breath-ring" id="breathRing">
-      <div class="breath-inner">
-        <span class="breath-word" id="breathWord">breathe in</span>
+
+  <div class="ritual-step" id="rs-breath">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot active"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div></div>
+    <p class="step-label">Take a breath</p>
+    <div class="breath-ring-wrap">
+      <div class="breath-ring" id="breathRing">
+        <div class="breath-inner"><span class="breath-seconds" id="breathSeconds">4</span><span class="breath-word" id="breathWord">breathe in</span></div>
+      </div>
+    </div>
+    <h2 class="big-title" id="breathTitle" style="font-size:22px">Settle in</h2>
+    <p class="sub-text">Follow the ring — in as it expands, out as it contracts.</p>
+    <p class="breath-count" id="breathCount">3 breaths to go</p>
+    <button class="btn-ghost" onclick="goRitual('rs-dump')">Skip</button>
+  </div>
+
+  <div class="ritual-step" id="rs-dump">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div></div>
+    <p class="step-label">Brain dump</p>
+    <h2 class="section-q">What's on your mind?</h2>
+    <p class="section-hint">2 minutes. One thing per line. Don't filter — just empty your head.</p>
+    <div class="timer-display" id="timerDisplay">2:00</div>
+    <textarea class="dump-input" id="dumpInput" placeholder="Reply to HMRC&#10;Book dentist follow-up&#10;Call mum&#10;Renew car insurance&#10;Send project update"></textarea>
+    <button class="btn-primary" style="margin-top:1rem" onclick="finishDump()">Done — sort these →</button>
+  </div>
+
+  <div class="ritual-step" id="rs-week">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div><div class="pdot"></div><div class="pdot"></div></div>
+    <p class="step-label">This week or later?</p>
+    <h2 class="section-q">What actually needs to happen this week?</h2>
+    <p class="section-hint">Tap to toggle. Be honest — most things can wait.</p>
+    <div class="scroll-list" id="weekGrid"></div>
+    <button class="btn-primary" style="margin-top:0" onclick="finishWeek()">Next — assign days →</button>
+  </div>
+
+  <div class="ritual-step" id="rs-days">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div><div class="pdot"></div></div>
+    <p class="step-label">Assign days</p>
+    <h2 class="section-q">When will you actually do each?</h2>
+    <p class="section-hint">Pick a realistic day.</p>
+    <div class="scroll-list" id="dayGrid"></div>
+    <button class="btn-primary" style="margin-top:0" onclick="finishDays()">Next — pick priorities →</button>
+  </div>
+
+  <div class="ritual-step" id="rs-priority">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div><div class="pdot"></div></div>
+    <p class="step-label">Priorities</p>
+    <div id="priorityPhase">
+      <h2 class="section-q">Top 3 <em style="font-style:italic;font-family:'Playfair Display',serif">important</em></h2>
+      <p class="section-hint">Important = moves the needle. Matters, not just urgent.</p>
+      <p class="counter-txt" id="impCounter">0 of 3 selected</p>
+      <div class="scroll-list" id="importantGrid"></div>
+      <button class="btn-primary" style="margin-top:0" id="impDoneBtn" onclick="switchToUrgent()" disabled>Next — pick urgent →</button>
+    </div>
+    <div id="urgentPhase" style="display:none">
+      <h2 class="section-q">Top 3 <em style="font-style:italic;font-family:'Playfair Display',serif">urgent</em></h2>
+      <p class="section-hint">Urgent = consequences if it doesn't happen today.</p>
+      <p class="counter-txt" id="urgCounter">0 of 3 selected</p>
+      <div class="scroll-list" id="urgentGrid"></div>
+      <button class="btn-primary" style="margin-top:0" id="urgDoneBtn" onclick="goToThoughts()" disabled>Next — how are you feeling? →</button>
+    </div>
+  </div>
+
+  <div class="ritual-step" id="rs-thoughts">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div></div>
+    <p class="step-label">Check in</p>
+    <h2 class="section-q">How are you feeling?</h2>
+    <p class="section-hint">Pick everything that resonates. No filter needed.</p>
+    <div class="mood-grid" id="moodGrid">
+      <span class="mood-chip" onclick="toggleMood(this)">Energised</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Calm</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Anxious</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Tired</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Motivated</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Overwhelmed</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Happy</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Sad</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Focused</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Scattered</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Grateful</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Restless</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Confident</span>
+      <span class="mood-chip" onclick="toggleMood(this)">Uncertain</span>
+    </div>
+    <textarea class="thoughts-input" id="thoughtsInput" placeholder="Anything else on your mind? How did you sleep? What are you dreading or looking forward to?"></textarea>
+    <button class="btn-primary" onclick="generateAffirmation()">Get my affirmation →</button>
+    <button class="btn-ghost" onclick="finishRitual(null,null)">Skip</button>
+  </div>
+
+  <div class="ritual-step" id="rs-affirmation">
+    <div class="progress-dots"><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot"></div><div class="pdot active"></div></div>
+    <p class="step-label">Your affirmation</p>
+    <h2 class="section-q" style="margin-bottom:1.5rem">Just for today</h2>
+    <div id="affirmationCard" class="affirmation-card" style="display:none">
+      <p class="affirmation-text" id="affirmationText"></p>
+      <p class="affirmation-sub">✦ your personal affirmation</p>
+    </div>
+    <p class="loading-aff" id="affLoading">Crafting your affirmation...</p>
+    <button class="btn-primary" id="affOpenBtn" style="display:none" onclick="finishRitual(selectedMoods,document.getElementById('thoughtsInput').value)">Open Chief of My Life →</button>
+    <button class="btn-ghost" id="affSkipBtn" style="display:none" onclick="finishRitual(selectedMoods,document.getElementById('thoughtsInput').value)">Continue anyway →</button>
+  </div>
+
+  </div><!-- end ritual screen -->
+
+<!-- ═══════════════ MAIN APP SCREEN ═══════════════ -->
+<div class="screen" id="screen-main">
+
+  <div class="main-header">
+    <p class="main-eyebrow">Good morning</p>
+    <h1 class="main-title">Chief of <em>My</em> Life</h1>
+    <p class="main-date" id="mainDate"></p>
+  </div>
+
+  <div class="briefing-swipe-wrap" id="briefingSwipe">
+    <div class="briefing-track" id="briefingTrack">
+
+      <div class="briefing-slide">
+        <div class="briefing-card">
+          <p class="briefing-slide-label">✦ Day at a glance</p>
+          <p class="briefing-body" id="briefingBody">Loading your briefing...</p>
+          <div class="brief-footer"><button class="refresh-btn" onclick="nextBriefing()">↻ refresh</button></div>
+        </div>
+      </div>
+
+      <div class="briefing-slide">
+        <div class="briefing-card">
+          <p class="briefing-slide-label">◈ Week at a glance</p>
+          <div class="week-grid" id="weekGlanceGrid"></div>
+        </div>
+      </div>
+
+      <div class="briefing-slide">
+        <div class="briefing-card">
+          <p class="briefing-slide-label">◎ Month at a glance</p>
+          <div class="month-header-row">
+            <div class="month-header-cell">M</div><div class="month-header-cell">T</div>
+            <div class="month-header-cell">W</div><div class="month-header-cell">T</div>
+            <div class="month-header-cell">F</div><div class="month-header-cell">S</div>
+            <div class="month-header-cell">S</div>
+          </div>
+          <div class="month-grid-wrap" id="monthGlanceGrid"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="briefing-dots">
+      <div class="bdot active" id="bdot-0"></div>
+      <div class="bdot" id="bdot-1"></div>
+      <div class="bdot" id="bdot-2"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('calendar',this)">Calendar</button>
+    <button class="tab" onclick="showTab('money',this)">Money</button>
+    <button class="tab" onclick="showTab('tasks',this)">Tasks</button>
+    <button class="tab" onclick="showTab('thoughts',this)">Thoughts</button>
+  </div>
+
+  <div class="tab-panel active" id="tp-calendar">
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <div class="tab-panel" id="tp-money">
+    <div class="money-stack">
+      <div class="money-row">
+        <div><p class="money-name">Rent</p><p class="money-meta">Due 1st — 19 days</p></div>
+        <span class="money-amt amt-out">£1,450</span>
+      </div>
+      <div class="money-row">
+        <div><p class="money-name">Spotify</p><p class="money-meta">Due 15th — auto</p></div>
+        <span class="money-amt amt-out">£11</span>
+      </div>
+      <div class="money-row">
+        <div><p class="money-name">Netflix</p><p class="money-meta">Due 22nd — auto</p></div>
+        <span class="money-amt amt-out">£17</span>
+      </div>
+      <p class="section-divider">Coming in</p>
+      <div class="money-row">
+        <div><p class="money-name">Salary</p><p class="money-meta">Payday in 12 days</p></div>
+        <span class="money-amt amt-in">£4,200</span>
+      </div>
+      <div class="connect-nudge">
+        <div><p class="nudge-text">Connect your bank</p><p class="nudge-sub">for live balances & transactions</p></div>
+        <span style="font-size:18px;color:#AAA">→</span>
       </div>
     </div>
   </div>
-  <h2 class="breath-title" id="breathTitle">Settle in</h2>
-  <p class="breath-sub">Follow the ring. In as it expands, out as it contracts.</p>
-  <p class="breath-count" id="breathCount">3 breaths to go</p>
-  <button class="btn-ghost" onclick="goTo('step-dump')">Skip</button>
-</div>
 
-<div class="step" id="step-dump">
-  <div class="progress-dots">
-    <div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="tab-panel" id="tp-tasks">
+    <div class="task-stack" id="mainTaskStack"></div>
+    <div class="add-row">
+      <input class="add-input" id="mainTaskInput" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addMainTask()">
+      <button class="add-btn" onclick="addMainTask()" aria-label="Add task">+</button>
+    </div>
   </div>
-  <p class="step-label">Brain dump</p>
-  <h2 class="section-q">What's on your mind?</h2>
-  <p class="section-hint">2 minutes. Type everything — tasks, worries, errands. One thing per line. Don't filter.</p>
-  <div class="timer-display" id="timerDisplay">2:00</div>
-  <textarea class="dump-input" id="dumpInput" placeholder="Reply to HMRC&#10;Book dentist follow-up&#10;Call mum&#10;Renew car insurance&#10;Send project update to team"></textarea>
-  <button class="btn-primary" style="margin-top:1rem" onclick="finishDump()">Done — sort these →</button>
-</div>
 
-<div class="step" id="step-week">
-  <div class="progress-dots">
-    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  <div class="tab-panel" id="tp-thoughts">
+    <div class="thoughts-log" id="thoughtsLog">
+      <p class="thoughts-empty">Your daily check-ins will appear here.</p>
+    </div>
   </div>
-  <p class="step-label">This week or later?</p>
-  <h2 class="section-q">What actually needs to happen this week?</h2>
-  <p class="section-hint">Tap to toggle. Be honest — most things can wait.</p>
-  <div class="tag-grid" id="weekGrid"></div>
-  <button class="btn-primary" onclick="finishWeek()">Next — assign days →</button>
-</div>
 
-<div class="step" id="step-days">
-  <div class="progress-dots">
-    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div>
-  </div>
-  <p class="step-label">Assign days</p>
-  <h2 class="section-q">When will you actually do each?</h2>
-  <p class="section-hint">Pick a realistic day for each task.</p>
-  <div class="day-grid" id="dayGrid"></div>
-  <button class="btn-primary" onclick="finishDays()">Next — pick priorities →</button>
-</div>
-
-<div class="step" id="step-priority">
-  <div class="progress-dots">
-    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div>
-  </div>
-  <p class="step-label">Priorities</p>
-  <div id="priorityPhase">
-    <h2 class="section-q">Top 3 <em style="font-style:italic">important</em></h2>
-    <p class="section-hint">Important = moves the needle. Not urgent, but truly matters.</p>
-    <p class="counter" id="impCounter">0 of 3 selected</p>
-    <div class="top-pick-grid" id="importantGrid"></div>
-    <button class="btn-primary" id="impDoneBtn" onclick="switchToUrgent()" disabled>Next — pick urgent →</button>
-  </div>
-  <div id="urgentPhase" style="display:none">
-    <h2 class="section-q">Top 3 <em style="font-style:italic">urgent</em></h2>
-    <p class="section-hint">Urgent = needs to happen today or there are consequences.</p>
-    <p class="counter" id="urgCounter">0 of 3 selected</p>
-    <div class="top-pick-grid" id="urgentGrid"></div>
-    <button class="btn-primary" id="urgDoneBtn" onclick="finishPriority()" disabled>Build my list →</button>
-  </div>
-</div>
-
-<div class="step" id="step-result">
-  <p class="step-label">Your day is set</p>
-  <h2 class="section-q" style="margin-bottom:4px">Here's your list</h2>
-  <p class="section-hint" style="margin-bottom:1rem">Ordered by what matters most.</p>
-  <div class="pin-row">
-    <span class="pin-chip imp-urg">Important + urgent</span>
-    <span class="pin-chip important">Important</span>
-    <span class="pin-chip urgent">Urgent</span>
-  </div>
-  <div class="result-list" id="resultList"></div>
-  <button class="btn-primary" onclick="goTo('step-welcome')">Start again tomorrow</button>
-</div>
+</div><!-- end main screen -->
 
 </div>
 <script>
-let dumpItems=[],weekItems=[],dayAssignments={},importantItems=[],urgentItems={},taskDoneState={};
-let timerInterval=null,breathInterval=null,breathCount=0;
-const days=['Mon','Tue','Wed','Thu','Fri'];
+/* ── STATE ── */
+let dumpItems=[],weekItems=[],dayAssignments={},importantItems=[],urgentItems=[],ritualTasks=[];
+let timerInterval=null,breathInterval=null,breathCount=0,bIdx=0;
+const DAYS=['Mon','Tue','Wed','Thu','Fri'];
+let mainTasks=[];
+let taskDone={};
 
-function goTo(id){
-  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if(id==='step-breath')startBreath();
-  if(id==='step-dump')startTimer();
+const EVENTS=[
+  {time:'9:00',name:'Team standup',sub:'Google Meet · 30 min',bar:'bar-blue'},
+  {time:'12:30',name:'Lunch with Sara',sub:'Ottolenghi, Islington',bar:'bar-green'},
+  {time:'15:00',name:'Dentist',sub:'Dr Patel · 45 min',bar:'bar-amber'},
+  {time:'18:30',name:'Rock climbing',sub:'Bouldering Project',bar:'bar-coral'}
+];
+const BRIEFINGS=[
+  `<strong>4 events</strong> today — dentist at 3pm, leave by 2:30. <strong>£247</strong> in bills this month. HMRC email needs a reply.`,
+  `Standup at 9, lunch at 12:30, climbing at 6:30. <strong>Don't ignore</strong> the HMRC email this week.`,
+  `Your dentist is at <strong>3:00pm</strong>. Rent due on the 1st. One urgent thing: <strong>HMRC reply</strong>.`
+];
+
+/* ── INIT ── */
+window.onload=function(){
+  const today=new Date().toDateString();
+  const last=localStorage.getItem('coml_ritual_date');
+  if(last===today){
+    loadSavedTasks();
+    showScreen('main');
+  } else {
+    showScreen('ritual');
+  }
+  const d=new Date();
+  document.getElementById('mainDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('briefingBody').innerHTML=BRIEFINGS[0];
+  document.getElementById('eventList').innerHTML=EVENTS.map(e=>`
+    <div class="event-row">
+      <span class="event-time">${e.time}</span>
+      <div class="event-bar ${e.bar}"></div>
+      <div><p class="event-name">${e.name}</p><p class="event-sub">${e.sub}</p></div>
+    </div>`).join('');
+};
+
+function loadSavedTasks(){
+  const saved=localStorage.getItem('coml_tasks');
+  if(saved){mainTasks=JSON.parse(saved);}
+  loadThoughts();
+  renderMainTasks();
 }
 
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+function skipRitual(){
+  localStorage.setItem('coml_ritual_date',new Date().toDateString());
+  loadSavedTasks();
+  showScreen('main');
+}
+
+/* ── RITUAL NAV ── */
+function goRitual(id){
+  document.querySelectorAll('.ritual-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='rs-breath')startBreath();
+  if(id==='rs-dump')startTimer();
+}
+
+/* ── BREATH ── */
 function startBreath(){
   breathCount=0;
   clearInterval(breathInterval);
   const ring=document.getElementById('breathRing');
   const word=document.getElementById('breathWord');
+  const secs=document.getElementById('breathSeconds');
   const title=document.getElementById('breathTitle');
   const count=document.getElementById('breathCount');
-  const total=3;
-  function cycle(){
-    if(breathCount>=total){
-      title.textContent='Well done';word.textContent='ready';count.textContent='';
-      clearInterval(breathInterval);
-      setTimeout(()=>goTo('step-dump'),1200);return;
-    }
-    ring.className='breath-ring expand';word.textContent='breathe in';title.textContent='Inhale...';
-    setTimeout(()=>{ring.className='breath-ring contract';word.textContent='breathe out';title.textContent='Exhale...';},4000);
-    breathCount++;
-    const left=total-breathCount;
-    setTimeout(()=>{count.textContent=left>0?`${left} breath${left!==1?'s':''} to go`:'Last one...';},200);
+  let secTimer=null;
+  const DURATION=4000;
+
+  // Set transition directly on element — more reliable than CSS class on Safari
+  ring.style.transition=`transform ${DURATION}ms ease-in-out, box-shadow ${DURATION}ms ease-in-out`;
+
+  function setExpand(){
+    ring.style.transform='scale(1.22)';
+    ring.style.boxShadow='0 0 40px 14px rgba(156,175,136,0.45),inset 0 0 30px 6px rgba(156,175,136,0.2)';
   }
-  cycle();breathInterval=setInterval(cycle,8000);
+  function setContract(){
+    ring.style.transform='scale(0.85)';
+    ring.style.boxShadow='0 0 10px 2px rgba(156,175,136,0.15),inset 0 0 8px 1px rgba(156,175,136,0.08)';
+  }
+  function setNeutral(){
+    ring.style.transform='scale(1)';
+    ring.style.boxShadow='0 0 18px 4px rgba(156,175,136,0.25),inset 0 0 18px 2px rgba(156,175,136,0.1)';
+  }
+
+  function runCountdown(from,then){
+    clearInterval(secTimer);
+    let s=from;
+    secs.textContent=s;
+    secTimer=setInterval(()=>{
+      s--;
+      if(s<=0){clearInterval(secTimer);if(then)then();return;}
+      secs.textContent=s;
+    },1000);
+  }
+
+  function cycle(){
+    if(breathCount>=3){
+      clearInterval(secTimer);
+      setNeutral();
+      title.textContent='Well done';
+      word.textContent='ready';
+      count.textContent='';
+      secs.textContent='✓';
+      clearInterval(breathInterval);
+      setTimeout(()=>goRitual('rs-dump'),1400);
+      return;
+    }
+    // Inhale
+    word.textContent='breathe in';
+    title.textContent='Inhale...';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>setExpand()));
+    runCountdown(4,()=>{
+      // Exhale
+      word.textContent='breathe out';
+      title.textContent='Exhale...';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>setContract()));
+      runCountdown(4,null);
+    });
+    breathCount++;
+    const left=3-breathCount;
+    setTimeout(()=>{
+      count.textContent=left>0?`${left} breath${left!==1?'s':''} to go`:'Last one...';
+    },100);
+  }
+
+  // Start from neutral then begin
+  setNeutral();
+  setTimeout(cycle,300);
+  breathInterval=setInterval(cycle,8000);
 }
 
+/* ── TIMER ── */
 function startTimer(){
-  let secs=120;
-  const el=document.getElementById('timerDisplay');
-  clearInterval(timerInterval);
-  el.textContent='2:00';
+  let secs=120;const el=document.getElementById('timerDisplay');
+  clearInterval(timerInterval);el.textContent='2:00';
   timerInterval=setInterval(()=>{
     secs--;
     const m=Math.floor(secs/60),s=secs%60;
@@ -224,18 +578,19 @@ function startTimer(){
   },1000);
 }
 
+/* ── DUMP ── */
 function finishDump(){
   clearInterval(timerInterval);
   const raw=document.getElementById('dumpInput').value;
   dumpItems=raw.split('\n').map(s=>s.trim()).filter(Boolean);
   if(!dumpItems.length){alert('Add at least one thing first.');return;}
   weekItems=dumpItems.map(t=>({text:t,thisWeek:true}));
-  renderWeekGrid();goTo('step-week');
+  renderWeekGrid();goRitual('rs-week');
 }
 
 function renderWeekGrid(){
   document.getElementById('weekGrid').innerHTML=weekItems.map((item,i)=>`
-    <div class="tag-item ${item.thisWeek?'selected-week':'selected-later'}" onclick="toggleWeek(${i})">
+    <div class="tag-item ${item.thisWeek?'sel-week':'sel-later'}" onclick="toggleWeek(${i})">
       <span class="tag-item-text">${item.text}</span>
       <span class="tag-badge ${item.thisWeek?'badge-week':'badge-later'}">${item.thisWeek?'this week':'later'}</span>
     </div>`).join('');
@@ -243,39 +598,36 @@ function renderWeekGrid(){
 
 function toggleWeek(i){weekItems[i].thisWeek=!weekItems[i].thisWeek;renderWeekGrid();}
 
+/* ── WEEK ── */
 function finishWeek(){
-  const thisWeek=weekItems.filter(t=>t.thisWeek);
-  if(!thisWeek.length){alert('Pick at least one for this week.');return;}
-  thisWeek.forEach(t=>{if(!dayAssignments[t.text])dayAssignments[t.text]='Mon';});
-  renderDayGrid(thisWeek);goTo('step-days');
-}
-
-function renderDayGrid(items){
-  document.getElementById('dayGrid').innerHTML=items.map(item=>`
+  const tw=weekItems.filter(t=>t.thisWeek);
+  if(!tw.length){alert('Pick at least one for this week.');return;}
+  tw.forEach(t=>{if(!dayAssignments[t.text])dayAssignments[t.text]='Mon';});
+  document.getElementById('dayGrid').innerHTML=tw.map(item=>`
     <div class="day-row">
       <span class="day-row-text">${item.text}</span>
-      <select class="day-select" onchange="assignDay('${item.text.replace(/'/g,"\\'").replace(/"/g,'&quot;')}',this.value)">
-        ${days.map(d=>`<option value="${d}" ${dayAssignments[item.text]===d?'selected':''}>${d}</option>`).join('')}
+      <select class="day-select" onchange="dayAssignments[${JSON.stringify(item.text)}]=this.value">
+        ${DAYS.map(d=>`<option value="${d}" ${dayAssignments[item.text]===d?'selected':''}>${d}</option>`).join('')}
       </select>
     </div>`).join('');
+  goRitual('rs-days');
 }
 
-function assignDay(text,day){dayAssignments[text]=day;}
-
+/* ── DAYS ── */
 function finishDays(){
-  const thisWeek=weekItems.filter(t=>t.thisWeek);
+  const tw=weekItems.filter(t=>t.thisWeek);
   importantItems=[];urgentItems=[];
-  renderPickGrid('importantGrid',thisWeek,'important');
-  renderPickGrid('urgentGrid',thisWeek,'urgent');
+  renderPickGrid('importantGrid',tw,'important');
+  renderPickGrid('urgentGrid',tw,'urgent');
   document.getElementById('priorityPhase').style.display='block';
   document.getElementById('urgentPhase').style.display='none';
-  goTo('step-priority');
+  goRitual('rs-priority');
 }
 
 function renderPickGrid(elId,items,type){
   document.getElementById(elId).innerHTML=items.map((item,i)=>`
     <div class="pick-item" id="${elId}-${i}" onclick="togglePick(${i},'${type}','${elId}')">
-      <div class="pick-num" id="num-${elId}-${i}"></div>
+      <div class="pick-num" id="pnum-${elId}-${i}"></div>
       <span class="pick-text">${item.text}</span>
     </div>`).join('');
 }
@@ -284,59 +636,284 @@ function togglePick(i,type,elId){
   const arr=type==='important'?importantItems:urgentItems;
   const item=weekItems.filter(t=>t.thisWeek)[i];
   const el=document.getElementById(`${elId}-${i}`);
-  const num=document.getElementById(`num-${elId}-${i}`);
+  const num=document.getElementById(`pnum-${elId}-${i}`);
   const idx=arr.indexOf(item.text);
   if(idx>-1){
-    arr.splice(idx,1);
-    el.className='pick-item';num.className='pick-num';num.textContent='';
+    arr.splice(idx,1);el.className='pick-item';num.className='pick-num';num.textContent='';
   } else {
     if(arr.length>=3)return;
     arr.push(item.text);
     el.className=`pick-item sel-${type}`;
     num.className=`pick-num num-${type}`;num.textContent=arr.length;
   }
-  const counter=type==='important'?'impCounter':'urgCounter';
-  const btn=type==='important'?'impDoneBtn':'urgDoneBtn';
-  document.getElementById(counter).textContent=`${arr.length} of 3 selected`;
-  document.getElementById(btn).disabled=arr.length===0;
+  const cid=type==='important'?'impCounter':'urgCounter';
+  const bid=type==='important'?'impDoneBtn':'urgDoneBtn';
+  document.getElementById(cid).textContent=`${arr.length} of 3 selected`;
+  document.getElementById(bid).disabled=arr.length===0;
 }
+
+let selectedMoods=[];
+let thoughtsLog=[];
+
+function toggleMood(el){
+  el.classList.toggle('selected');
+  const mood=el.textContent;
+  if(el.classList.contains('selected')){
+    selectedMoods.push(mood);
+  } else {
+    selectedMoods=selectedMoods.filter(m=>m!==mood);
+  }
+}
+
+function goToThoughts(){
+  selectedMoods=[];
+  document.querySelectorAll('.mood-chip').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('thoughtsInput').value='';
+  goRitual('rs-thoughts');
+}
+
+async function generateAffirmation(){
+  const moods=selectedMoods;
+  const thoughts=document.getElementById('thoughtsInput').value.trim();
+  goRitual('rs-affirmation');
+  document.getElementById('affirmationCard').style.display='none';
+  document.getElementById('affLoading').style.display='block';
+  document.getElementById('affOpenBtn').style.display='none';
+  document.getElementById('affSkipBtn').style.display='none';
+
+  const tasks=weekItems.filter(t=>t.thisWeek).map(t=>t.text);
+  const prompt=`You are a warm, wise personal coach. Generate a single short personalised affirmation (2-3 sentences max) for someone starting their day.
+
+Their mood today: ${moods.length?moods.join(', '):'not specified'}
+Their thoughts: ${thoughts||'not shared'}
+Their key tasks today: ${tasks.slice(0,3).join(', ')||'not specified'}
+
+Write directly to them in second person. Be specific to how they're feeling — don't be generic. Warm, grounding, empowering. No hashtags, no bullet points. Just the affirmation itself, nothing else.`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:200,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    const text=data.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'You are capable of more than you know. Today is yours.';
+    document.getElementById('affirmationText').textContent=text;
+    document.getElementById('affirmationCard').style.display='block';
+    document.getElementById('affLoading').style.display='none';
+    document.getElementById('affOpenBtn').style.display='block';
+    thoughtsLog.push({date:new Date(),moods:[...moods],thoughts,affirmation:text});
+    saveThoughts();
+  } catch(e){
+    const fallback='You have everything you need for today. Trust yourself.';
+    document.getElementById('affirmationText').textContent=fallback;
+    document.getElementById('affirmationCard').style.display='block';
+    document.getElementById('affLoading').style.display='none';
+    document.getElementById('affSkipBtn').style.display='block';
+    thoughtsLog.push({date:new Date(),moods:[...moods],thoughts,affirmation:fallback});
+    saveThoughts();
+  }
+}
+
+function saveThoughts(){
+  localStorage.setItem('coml_thoughts',JSON.stringify(thoughtsLog));
+}
+
+function loadThoughts(){
+  const saved=localStorage.getItem('coml_thoughts');
+  if(saved)thoughtsLog=JSON.parse(saved);
+  renderThoughtsLog();
+}
+
+function renderThoughtsLog(){
+  const el=document.getElementById('thoughtsLog');
+  if(!thoughtsLog.length){el.innerHTML='<p class="thoughts-empty">Your daily check-ins will appear here.</p>';return;}
+  el.innerHTML=[...thoughtsLog].reverse().map(entry=>{
+    const d=new Date(entry.date);
+    const dateStr=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    return `<div class="thought-entry">
+      <p class="thought-date">${dateStr}</p>
+      ${entry.moods&&entry.moods.length?`<div class="thought-moods">${entry.moods.map(m=>`<span class="thought-mood-chip">${m}</span>`).join('')}</div>`:''}
+      ${entry.thoughts?`<p class="thought-text">${entry.thoughts}</p>`:''}
+      ${entry.affirmation?`<p class="thought-affirmation">"${entry.affirmation}"</p>`:''}
+    </div>`;
+  }).join('');
+}
+
 
 function switchToUrgent(){
   document.getElementById('priorityPhase').style.display='none';
   document.getElementById('urgentPhase').style.display='block';
 }
 
-function finishPriority(){
-  const thisWeek=weekItems.filter(t=>t.thisWeek);
+/* ── FINISH RITUAL ── */
+function finishRitual(moods,thoughts){
+  const tw=weekItems.filter(t=>t.thisWeek);
   const impUrg=importantItems.filter(t=>urgentItems.includes(t));
   const impOnly=importantItems.filter(t=>!urgentItems.includes(t));
   const urgOnly=urgentItems.filter(t=>!importantItems.includes(t));
-  const rest=thisWeek.filter(t=>!importantItems.includes(t.text)&&!urgentItems.includes(t.text));
-  const sorted=[
-    ...impUrg.map(t=>({text:t,type:'imp-urg'})),
-    ...impOnly.map(t=>({text:t,type:'important'})),
-    ...urgOnly.map(t=>({text:t,type:'urgent'})),
-    ...rest.map(t=>({text:t.text,type:'normal'}))
+  const rest=tw.filter(t=>!importantItems.includes(t.text)&&!urgentItems.includes(t.text));
+  ritualTasks=[
+    ...impUrg.map(t=>({text:t,type:'imp-urg',day:dayAssignments[t]||'',done:false,id:'r'+Date.now()+Math.random()})),
+    ...impOnly.map(t=>({text:t,type:'important',day:dayAssignments[t]||'',done:false,id:'r'+Date.now()+Math.random()})),
+    ...urgOnly.map(t=>({text:t,type:'urgent',day:dayAssignments[t]||'',done:false,id:'r'+Date.now()+Math.random()})),
+    ...rest.map(t=>({text:t.text,type:'normal',day:dayAssignments[t.text]||'',done:false,id:'r'+Date.now()+Math.random()}))
   ];
-  taskDoneState={};
-  document.getElementById('resultList').innerHTML=sorted.map((t,i)=>`
-    <div class="result-item ${t.type}" id="res-${i}">
-      <button class="result-check" onclick="toggleResult(${i},'${t.text.replace(/'/g,"\\'")}')" aria-label="Toggle task"></button>
-      <span class="result-text" id="restext-${i}">${t.text}</span>
-      <span class="result-meta">${dayAssignments[t.text]||''}</span>
-    </div>`).join('');
-  goTo('step-result');
+  mainTasks=[...ritualTasks];
+  saveTasks();
+  localStorage.setItem('coml_ritual_date',new Date().toDateString());
+  renderMainTasks();
+  renderThoughtsLog();
+  showScreen('main');
+  showTab('tasks',document.querySelectorAll('.tab')[2]);
 }
 
-function toggleResult(i,text){
-  taskDoneState[text]=!taskDoneState[text];
-  const done=taskDoneState[text];
-  const checkBtn=document.querySelector(`#res-${i} .result-check`);
-  const textEl=document.getElementById(`restext-${i}`);
-  checkBtn.className=`result-check${done?' done':''}`;
-  checkBtn.innerHTML=done?`<svg width="11" height="9" viewBox="0 0 11 9"><polyline points="1,4.5 4,7.5 10,1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
-  textEl.className=`result-text${done?' done':''}`;
+/* ── MAIN APP ── */
+function nextBriefing(){bIdx=(bIdx+1)%BRIEFINGS.length;document.getElementById('briefingBody').innerHTML=BRIEFINGS[bIdx];}
+
+function showTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tp-'+id).classList.add('active');
+  btn.classList.add('active');
 }
+
+function renderMainTasks(){
+  const el=document.getElementById('mainTaskStack');
+  if(!mainTasks.length){el.innerHTML='<p class="empty-tasks">Complete your morning ritual to populate your tasks.</p>';return;}
+  el.innerHTML=mainTasks.map((t,i)=>{
+    const typeClass=t.type==='normal'?'':t.type;
+    const tagColor={
+      'imp-urg':'background:#FCEBEB;color:#A32D2D',
+      'important':'background:#EAF3DE;color:#3B6D11',
+      'urgent':'background:#E6F1FB;color:#185FA5',
+      'normal':'background:#F4F2EE;color:#AAA'
+    }[t.type]||'background:#F4F2EE;color:#AAA';
+    const tagLabel={'imp-urg':'priority','important':'important','urgent':'urgent','normal':'task'}[t.type]||'task';
+    return `<div class="task-row-main ${typeClass} ${t.done?'done-row':''}">
+      <button class="tcheck-main ${t.done?'checked':''}" onclick="toggleMainTask(${i})" aria-label="Toggle">
+        ${t.done?'<svg width="11" height="9" viewBox="0 0 11 9"><polyline points="1,4.5 4,7.5 10,1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+      </button>
+      <span class="ttext-main ${t.done?'done':''}">${t.text}</span>
+      ${t.day?`<span style="font-size:10px;color:#AAA;font-weight:500;flex-shrink:0">${t.day}</span>`:''}
+      <span class="ttag-main" style="${tagColor}">${tagLabel}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleMainTask(i){
+  mainTasks[i].done=!mainTasks[i].done;
+  saveTasks();renderMainTasks();
+}
+
+function addMainTask(){
+  const inp=document.getElementById('mainTaskInput');
+  const v=inp.value.trim();if(!v)return;
+  mainTasks.push({text:v,type:'normal',day:'',done:false,id:'m'+Date.now()});
+  inp.value='';saveTasks();renderMainTasks();
+}
+
+function saveTasks(){
+  localStorage.setItem('coml_tasks',JSON.stringify(mainTasks));
+}
+
+/* ── SWIPEABLE BRIEFING ── */
+let swipeSlide=0;
+const TOTAL_SLIDES=3;
+let swipeStartX=0;
+
+function initSwipe(){
+  const wrap=document.getElementById('briefingSwipe');
+  wrap.addEventListener('touchstart',e=>{swipeStartX=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-swipeStartX;
+    if(Math.abs(dx)>40){
+      if(dx<0&&swipeSlide<TOTAL_SLIDES-1)setSlide(swipeSlide+1);
+      else if(dx>0&&swipeSlide>0)setSlide(swipeSlide-1);
+    }
+  },{passive:true});
+  wrap.addEventListener('mousedown',e=>{swipeStartX=e.clientX;});
+  wrap.addEventListener('mouseup',e=>{
+    const dx=e.clientX-swipeStartX;
+    if(Math.abs(dx)>40){
+      if(dx<0&&swipeSlide<TOTAL_SLIDES-1)setSlide(swipeSlide+1);
+      else if(dx>0&&swipeSlide>0)setSlide(swipeSlide-1);
+    }
+  });
+}
+
+function setSlide(n){
+  swipeSlide=n;
+  document.getElementById('briefingTrack').style.transform=`translateX(-${n*100}%)`;
+  for(let i=0;i<TOTAL_SLIDES;i++){
+    document.getElementById('bdot-'+i).className='bdot'+(i===n?' active':'');
+  }
+}
+
+/* ── WEEK AT A GLANCE ── */
+const WEEK_EVENTS={
+  Mon:[{name:'Team standup',color:'#7C5CBF'},{name:'Dentist',color:'#BA7517'}],
+  Tue:[{name:'Lunch with Sara',color:'#639922'}],
+  Wed:[],
+  Thu:[{name:'Rock climbing',color:'#D85A30'}],
+  Fri:[{name:'1:1 with manager',color:'#378ADD'}],
+  Sat:[],
+  Sun:[]
+};
+
+function renderWeekGlance(){
+  const today=new Date().getDay();
+  const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const ordered=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const el=document.getElementById('weekGlanceGrid');
+  el.innerHTML=ordered.map(d=>{
+    const isToday=dayNames[today]===d;
+    const events=WEEK_EVENTS[d]||[];
+    return `<div class="week-day-row">
+      <span class="wday-label${isToday?' today':''}">${d}</span>
+      <div class="wday-events">
+        ${events.length?events.map(e=>`<div class="wday-event"><div class="wday-dot" style="background:${e.color}"></div>${e.name}</div>`).join('')
+        :'<span class="wday-empty">free</span>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── MONTH AT A GLANCE ── */
+const EVENT_DAYS=[12,15,18,22,25,30];
+
+function renderMonthGlance(){
+  const now=new Date();
+  const year=now.getFullYear();
+  const month=now.getMonth();
+  const today=now.getDate();
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const daysInPrev=new Date(year,month,0).getDate();
+  const startOffset=(firstDay+6)%7;
+  const el=document.getElementById('monthGlanceGrid');
+  const cells=[];
+  for(let i=startOffset-1;i>=0;i--)cells.push({day:daysInPrev-i,curr:false});
+  for(let d=1;d<=daysInMonth;d++)cells.push({day:d,curr:true});
+  while(cells.length%7!==0)cells.push({day:cells.length-daysInMonth-startOffset+1,curr:false});
+  const rows=[];
+  for(let i=0;i<cells.length;i+=7)rows.push(cells.slice(i,i+7));
+  el.innerHTML=rows.map(row=>`<div class="month-row">${row.map(c=>{
+    const isToday=c.curr&&c.day===today;
+    const hasEvent=c.curr&&EVENT_DAYS.includes(c.day);
+    return `<div class="month-cell${isToday?' today':''}${!c.curr?' other-month':''}${hasEvent?' has-event':''}">${c.day}</div>`;
+  }).join('')}</div>`).join('');
+}
+
+window.addEventListener('load',()=>{
+  initSwipe();
+  renderWeekGlance();
+  renderMonthGlance();
+});
 </script>
 </body>
 </html>
