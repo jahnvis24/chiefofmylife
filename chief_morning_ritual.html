@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chief of My Life — Morning Ritual</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FAFAF8;color:#1A1A18;min-height:100vh;display:flex;justify-content:center}
+.ritual{max-width:390px;width:100%;min-height:100vh;display:flex;flex-direction:column}
+.step{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1.5rem;text-align:center}
+.step.active{display:flex}
+.step-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#999;font-weight:500;margin-bottom:2rem}
+.breath-ring-wrap{position:relative;width:180px;height:180px;margin:0 auto 2rem}
+.breath-ring{width:180px;height:180px;border-radius:50%;border:1.5px solid #E0DDD8;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out,opacity 4s ease-in-out}
+.breath-ring.expand{transform:scale(1.25);opacity:0.6}
+.breath-ring.contract{transform:scale(0.85);opacity:1}
+.breath-inner{width:100px;height:100px;border-radius:50%;background:#F4F2EE;border:0.5px solid #E0DDD8;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out}
+.breath-ring.expand .breath-inner{transform:scale(1.15)}
+.breath-ring.contract .breath-inner{transform:scale(0.9)}
+.breath-word{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:#888;transition:opacity 0.5s}
+.breath-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;color:#1A1A18;margin-bottom:8px}
+.breath-sub{font-size:13px;color:#888;line-height:1.6;max-width:260px;margin:0 auto 2rem}
+.breath-count{font-size:13px;color:#AAA;margin-top:1rem}
+.dump-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:#1A1A18;margin-bottom:8px;line-height:1.3}
+.dump-sub{font-size:13px;color:#888;line-height:1.6;margin-bottom:1.5rem;max-width:280px}
+.timer-display{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:#1A1A18;margin-bottom:1.25rem}
+.dump-input{width:100%;min-height:150px;border:0.5px solid #E0DDD8;border-radius:12px;padding:1rem;font-size:14px;font-family:'Inter',sans-serif;color:#1A1A18;background:#fff;resize:none;outline:none;line-height:1.7;text-align:left}
+.dump-input:focus{border-color:#AAA}
+.dump-input::placeholder{color:#BBB}
+.tag-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:320px;overflow-y:auto}
+.tag-item{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff;cursor:pointer;transition:all 0.15s;text-align:left}
+.tag-item.selected-week{border-color:#185FA5;background:#E6F1FB}
+.tag-item.selected-later{border-color:#E0DDD8;background:#F4F2EE;opacity:0.65}
+.tag-item-text{font-size:14px;flex:1;color:#1A1A18}
+.tag-badge{font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;flex-shrink:0}
+.badge-week{background:#E6F1FB;color:#185FA5}
+.badge-later{background:#F4F2EE;color:#999}
+.day-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:340px;overflow-y:auto}
+.day-row{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff}
+.day-row-text{font-size:13px;flex:1;color:#1A1A18}
+.day-select{font-size:12px;padding:5px 10px;border-radius:8px;border:0.5px solid #E0DDD8;background:#FAFAF8;color:#555;font-family:'Inter',sans-serif;cursor:pointer;outline:none}
+.top-pick-grid{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:1.5rem;max-height:340px;overflow-y:auto}
+.pick-item{display:flex;align-items:center;gap:10px;padding:0.875rem 1rem;border:0.5px solid #E0DDD8;border-radius:12px;background:#fff;cursor:pointer;transition:all 0.15s;text-align:left}
+.pick-item.sel-important{border-color:#3B6D11;background:#EAF3DE}
+.pick-item.sel-urgent{border-color:#A32D2D;background:#FCEBEB}
+.pick-num{width:22px;height:22px;border-radius:50%;border:1.5px solid #DDD;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#AAA}
+.pick-num.num-important{background:#EAF3DE;border-color:#3B6D11;color:#3B6D11}
+.pick-num.num-urgent{background:#FCEBEB;border-color:#A32D2D;color:#A32D2D}
+.pick-text{font-size:14px;flex:1;color:#1A1A18}
+.result-list{display:flex;flex-direction:column;gap:8px;width:100%;max-height:380px;overflow-y:auto;margin-bottom:1.5rem}
+.result-item{display:flex;align-items:center;gap:12px;padding:0.875rem 1rem;border-radius:12px;border:0.5px solid #E0DDD8;background:#fff;text-align:left}
+.result-item.imp-urg{border-color:#A32D2D;background:#FCEBEB}
+.result-item.important{border-color:#3B6D11;background:#EAF3DE}
+.result-item.urgent{border-color:#185FA5;background:#E6F1FB}
+.result-check{width:20px;height:20px;border-radius:50%;border:1.5px solid #DDD;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;background:transparent}
+.result-check.done{background:#1A1A18;border-color:#1A1A18}
+.result-text{font-size:14px;flex:1;color:#1A1A18}
+.result-text.done{text-decoration:line-through;color:#AAA}
+.result-meta{font-size:11px;color:#AAA;flex-shrink:0;font-weight:500}
+.pin-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1rem}
+.pin-chip{font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px}
+.pin-chip.imp-urg{background:#FCEBEB;color:#A32D2D}
+.pin-chip.important{background:#EAF3DE;color:#3B6D11}
+.pin-chip.urgent{background:#E6F1FB;color:#185FA5}
+.btn-primary{width:100%;padding:14px;border-radius:12px;border:none;background:#1A1A18;color:#fff;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:opacity 0.15s}
+.btn-primary:hover{opacity:0.85}
+.btn-primary:disabled{opacity:0.35;cursor:not-allowed}
+.btn-ghost{width:100%;padding:12px;border-radius:12px;border:0.5px solid #E0DDD8;background:transparent;color:#888;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
+.progress-dots{display:flex;gap:6px;justify-content:center;margin-bottom:2rem}
+.dot{width:6px;height:6px;border-radius:50%;background:#DDD;transition:background 0.2s}
+.dot.active{background:#1A1A18}
+.section-q{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:#1A1A18;margin-bottom:6px;line-height:1.3}
+.section-hint{font-size:12px;color:#888;margin-bottom:1.25rem;line-height:1.6;max-width:290px}
+.counter{font-size:12px;color:#AAA;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="ritual">
+
+<div class="step active" id="step-welcome">
+  <div class="progress-dots">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <p class="step-label">Good morning</p>
+  <h1 class="breath-title" style="margin-bottom:12px">Ready to own your day?</h1>
+  <p class="breath-sub">A 5-minute morning ritual to clear your head and set your priorities.</p>
+  <button class="btn-primary" onclick="goTo('step-breath')">Begin →</button>
+</div>
+
+<div class="step" id="step-breath">
+  <div class="progress-dots">
+    <div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <p class="step-label">Take a breath</p>
+  <div class="breath-ring-wrap">
+    <div class="breath-ring" id="breathRing">
+      <div class="breath-inner">
+        <span class="breath-word" id="breathWord">breathe in</span>
+      </div>
+    </div>
+  </div>
+  <h2 class="breath-title" id="breathTitle">Settle in</h2>
+  <p class="breath-sub">Follow the ring. In as it expands, out as it contracts.</p>
+  <p class="breath-count" id="breathCount">3 breaths to go</p>
+  <button class="btn-ghost" onclick="goTo('step-dump')">Skip</button>
+</div>
+
+<div class="step" id="step-dump">
+  <div class="progress-dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <p class="step-label">Brain dump</p>
+  <h2 class="section-q">What's on your mind?</h2>
+  <p class="section-hint">2 minutes. Type everything — tasks, worries, errands. One thing per line. Don't filter.</p>
+  <div class="timer-display" id="timerDisplay">2:00</div>
+  <textarea class="dump-input" id="dumpInput" placeholder="Reply to HMRC&#10;Book dentist follow-up&#10;Call mum&#10;Renew car insurance&#10;Send project update to team"></textarea>
+  <button class="btn-primary" style="margin-top:1rem" onclick="finishDump()">Done — sort these →</button>
+</div>
+
+<div class="step" id="step-week">
+  <div class="progress-dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <p class="step-label">This week or later?</p>
+  <h2 class="section-q">What actually needs to happen this week?</h2>
+  <p class="section-hint">Tap to toggle. Be honest — most things can wait.</p>
+  <div class="tag-grid" id="weekGrid"></div>
+  <button class="btn-primary" onclick="finishWeek()">Next — assign days →</button>
+</div>
+
+<div class="step" id="step-days">
+  <div class="progress-dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+  </div>
+  <p class="step-label">Assign days</p>
+  <h2 class="section-q">When will you actually do each?</h2>
+  <p class="section-hint">Pick a realistic day for each task.</p>
+  <div class="day-grid" id="dayGrid"></div>
+  <button class="btn-primary" onclick="finishDays()">Next — pick priorities →</button>
+</div>
+
+<div class="step" id="step-priority">
+  <div class="progress-dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+  </div>
+  <p class="step-label">Priorities</p>
+  <div id="priorityPhase">
+    <h2 class="section-q">Top 3 <em style="font-style:italic">important</em></h2>
+    <p class="section-hint">Important = moves the needle. Not urgent, but truly matters.</p>
+    <p class="counter" id="impCounter">0 of 3 selected</p>
+    <div class="top-pick-grid" id="importantGrid"></div>
+    <button class="btn-primary" id="impDoneBtn" onclick="switchToUrgent()" disabled>Next — pick urgent →</button>
+  </div>
+  <div id="urgentPhase" style="display:none">
+    <h2 class="section-q">Top 3 <em style="font-style:italic">urgent</em></h2>
+    <p class="section-hint">Urgent = needs to happen today or there are consequences.</p>
+    <p class="counter" id="urgCounter">0 of 3 selected</p>
+    <div class="top-pick-grid" id="urgentGrid"></div>
+    <button class="btn-primary" id="urgDoneBtn" onclick="finishPriority()" disabled>Build my list →</button>
+  </div>
+</div>
+
+<div class="step" id="step-result">
+  <p class="step-label">Your day is set</p>
+  <h2 class="section-q" style="margin-bottom:4px">Here's your list</h2>
+  <p class="section-hint" style="margin-bottom:1rem">Ordered by what matters most.</p>
+  <div class="pin-row">
+    <span class="pin-chip imp-urg">Important + urgent</span>
+    <span class="pin-chip important">Important</span>
+    <span class="pin-chip urgent">Urgent</span>
+  </div>
+  <div class="result-list" id="resultList"></div>
+  <button class="btn-primary" onclick="goTo('step-welcome')">Start again tomorrow</button>
+</div>
+
+</div>
+<script>
+let dumpItems=[],weekItems=[],dayAssignments={},importantItems=[],urgentItems={},taskDoneState={};
+let timerInterval=null,breathInterval=null,breathCount=0;
+const days=['Mon','Tue','Wed','Thu','Fri'];
+
+function goTo(id){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='step-breath')startBreath();
+  if(id==='step-dump')startTimer();
+}
+
+function startBreath(){
+  breathCount=0;
+  clearInterval(breathInterval);
+  const ring=document.getElementById('breathRing');
+  const word=document.getElementById('breathWord');
+  const title=document.getElementById('breathTitle');
+  const count=document.getElementById('breathCount');
+  const total=3;
+  function cycle(){
+    if(breathCount>=total){
+      title.textContent='Well done';word.textContent='ready';count.textContent='';
+      clearInterval(breathInterval);
+      setTimeout(()=>goTo('step-dump'),1200);return;
+    }
+    ring.className='breath-ring expand';word.textContent='breathe in';title.textContent='Inhale...';
+    setTimeout(()=>{ring.className='breath-ring contract';word.textContent='breathe out';title.textContent='Exhale...';},4000);
+    breathCount++;
+    const left=total-breathCount;
+    setTimeout(()=>{count.textContent=left>0?`${left} breath${left!==1?'s':''} to go`:'Last one...';},200);
+  }
+  cycle();breathInterval=setInterval(cycle,8000);
+}
+
+function startTimer(){
+  let secs=120;
+  const el=document.getElementById('timerDisplay');
+  clearInterval(timerInterval);
+  el.textContent='2:00';
+  timerInterval=setInterval(()=>{
+    secs--;
+    const m=Math.floor(secs/60),s=secs%60;
+    el.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+    if(secs<=0){clearInterval(timerInterval);el.textContent='Time!';}
+  },1000);
+}
+
+function finishDump(){
+  clearInterval(timerInterval);
+  const raw=document.getElementById('dumpInput').value;
+  dumpItems=raw.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!dumpItems.length){alert('Add at least one thing first.');return;}
+  weekItems=dumpItems.map(t=>({text:t,thisWeek:true}));
+  renderWeekGrid();goTo('step-week');
+}
+
+function renderWeekGrid(){
+  document.getElementById('weekGrid').innerHTML=weekItems.map((item,i)=>`
+    <div class="tag-item ${item.thisWeek?'selected-week':'selected-later'}" onclick="toggleWeek(${i})">
+      <span class="tag-item-text">${item.text}</span>
+      <span class="tag-badge ${item.thisWeek?'badge-week':'badge-later'}">${item.thisWeek?'this week':'later'}</span>
+    </div>`).join('');
+}
+
+function toggleWeek(i){weekItems[i].thisWeek=!weekItems[i].thisWeek;renderWeekGrid();}
+
+function finishWeek(){
+  const thisWeek=weekItems.filter(t=>t.thisWeek);
+  if(!thisWeek.length){alert('Pick at least one for this week.');return;}
+  thisWeek.forEach(t=>{if(!dayAssignments[t.text])dayAssignments[t.text]='Mon';});
+  renderDayGrid(thisWeek);goTo('step-days');
+}
+
+function renderDayGrid(items){
+  document.getElementById('dayGrid').innerHTML=items.map(item=>`
+    <div class="day-row">
+      <span class="day-row-text">${item.text}</span>
+      <select class="day-select" onchange="assignDay('${item.text.replace(/'/g,"\\'").replace(/"/g,'&quot;')}',this.value)">
+        ${days.map(d=>`<option value="${d}" ${dayAssignments[item.text]===d?'selected':''}>${d}</option>`).join('')}
+      </select>
+    </div>`).join('');
+}
+
+function assignDay(text,day){dayAssignments[text]=day;}
+
+function finishDays(){
+  const thisWeek=weekItems.filter(t=>t.thisWeek);
+  importantItems=[];urgentItems=[];
+  renderPickGrid('importantGrid',thisWeek,'important');
+  renderPickGrid('urgentGrid',thisWeek,'urgent');
+  document.getElementById('priorityPhase').style.display='block';
+  document.getElementById('urgentPhase').style.display='none';
+  goTo('step-priority');
+}
+
+function renderPickGrid(elId,items,type){
+  document.getElementById(elId).innerHTML=items.map((item,i)=>`
+    <div class="pick-item" id="${elId}-${i}" onclick="togglePick(${i},'${type}','${elId}')">
+      <div class="pick-num" id="num-${elId}-${i}"></div>
+      <span class="pick-text">${item.text}</span>
+    </div>`).join('');
+}
+
+function togglePick(i,type,elId){
+  const arr=type==='important'?importantItems:urgentItems;
+  const item=weekItems.filter(t=>t.thisWeek)[i];
+  const el=document.getElementById(`${elId}-${i}`);
+  const num=document.getElementById(`num-${elId}-${i}`);
+  const idx=arr.indexOf(item.text);
+  if(idx>-1){
+    arr.splice(idx,1);
+    el.className='pick-item';num.className='pick-num';num.textContent='';
+  } else {
+    if(arr.length>=3)return;
+    arr.push(item.text);
+    el.className=`pick-item sel-${type}`;
+    num.className=`pick-num num-${type}`;num.textContent=arr.length;
+  }
+  const counter=type==='important'?'impCounter':'urgCounter';
+  const btn=type==='important'?'impDoneBtn':'urgDoneBtn';
+  document.getElementById(counter).textContent=`${arr.length} of 3 selected`;
+  document.getElementById(btn).disabled=arr.length===0;
+}
+
+function switchToUrgent(){
+  document.getElementById('priorityPhase').style.display='none';
+  document.getElementById('urgentPhase').style.display='block';
+}
+
+function finishPriority(){
+  const thisWeek=weekItems.filter(t=>t.thisWeek);
+  const impUrg=importantItems.filter(t=>urgentItems.includes(t));
+  const impOnly=importantItems.filter(t=>!urgentItems.includes(t));
+  const urgOnly=urgentItems.filter(t=>!importantItems.includes(t));
+  const rest=thisWeek.filter(t=>!importantItems.includes(t.text)&&!urgentItems.includes(t.text));
+  const sorted=[
+    ...impUrg.map(t=>({text:t,type:'imp-urg'})),
+    ...impOnly.map(t=>({text:t,type:'important'})),
+    ...urgOnly.map(t=>({text:t,type:'urgent'})),
+    ...rest.map(t=>({text:t.text,type:'normal'}))
+  ];
+  taskDoneState={};
+  document.getElementById('resultList').innerHTML=sorted.map((t,i)=>`
+    <div class="result-item ${t.type}" id="res-${i}">
+      <button class="result-check" onclick="toggleResult(${i},'${t.text.replace(/'/g,"\\'")}')" aria-label="Toggle task"></button>
+      <span class="result-text" id="restext-${i}">${t.text}</span>
+      <span class="result-meta">${dayAssignments[t.text]||''}</span>
+    </div>`).join('');
+  goTo('step-result');
+}
+
+function toggleResult(i,text){
+  taskDoneState[text]=!taskDoneState[text];
+  const done=taskDoneState[text];
+  const checkBtn=document.querySelector(`#res-${i} .result-check`);
+  const textEl=document.getElementById(`restext-${i}`);
+  checkBtn.className=`result-check${done?' done':''}`;
+  checkBtn.innerHTML=done?`<svg width="11" height="9" viewBox="0 0 11 9"><polyline points="1,4.5 4,7.5 10,1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
+  textEl.className=`result-text${done?' done':''}`;
+}
+</script>
+</body>
+</html>
